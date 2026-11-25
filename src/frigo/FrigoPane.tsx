@@ -92,6 +92,7 @@ export function FrigoPane({ ouvreRecette }: { ouvreRecette: () => void }) {
       <div className="fp-saisie">
         <input
           className="fp-champ"
+          aria-label="Produit à ajouter"
           placeholder="Que veux-tu ajouter ? (ex. courgette)"
           value={nom}
           onChange={(e) => setNom(e.target.value)}
@@ -105,9 +106,9 @@ export function FrigoPane({ ouvreRecette }: { ouvreRecette: () => void }) {
             }
           }}
         />
-        <input className="fp-champ fp-champ--qte" placeholder="Qté" value={qte} onChange={(e) => setQte(e.target.value)} />
-        <input className="fp-champ fp-champ--unite" placeholder="g, unité…" value={unite} onChange={(e) => setUnite(e.target.value)} />
-        <input className="fp-champ" type="date" value={expire} onChange={(e) => setExpire(e.target.value)} title="Péremption (vide = estimée automatiquement)" />
+        <input className="fp-champ fp-champ--qte" aria-label="Quantité" placeholder="Qté" value={qte} onChange={(e) => setQte(e.target.value)} />
+        <input className="fp-champ fp-champ--unite" aria-label="Unité" placeholder="g, unité…" value={unite} onChange={(e) => setUnite(e.target.value)} />
+        <input className="fp-champ" type="date" aria-label="Date de péremption" value={expire} onChange={(e) => setExpire(e.target.value)} title="Péremption (vide = estimée automatiquement)" />
         <Bouton
           variante="primaire"
           onClick={() => {
